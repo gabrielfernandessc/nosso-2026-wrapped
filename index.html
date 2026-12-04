@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nosso 2026, Bruna</title>
+<meta name="description" content="Bruna, preparei uma retrospectiva do nosso ano.">
+<meta property="og:title" content="Retrospectiva Nossa 2026">
+<meta property="og:description" content="Bruna, preparei uma retrospectiva do nosso ano.">
+<meta property="og:image" content="nos.jpg">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE carinhoso e divertido, um Wrapped feito pra uma pessoa só
+   IDEA os stories do Spotify Wrapped: uma tela por vez, toque pra avançar
+   PICTURE números gigantes com as fotos inclinadas nos lados, sobre arcos de luz neon com granulado
+   COLOUR preto #0d0d0d; lavanda #a99bf0, lima #d9f27e, salmão #f19a8c, lilás #e8dcff
+   TYPE Archivo expandido 900 nos títulos + Inter no texto
+   LAYOUT cartão vertical 9:16, tudo centralizado, player da playlist fixo embaixo */
+:root{color-scheme:dark;--bg:#0d0d0d;--lav:#a99bf0;--lime:#d9f27e;--salmon:#f19a8c;--lilac:#e8dcff;--pinkbar:#f789c4}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center}
+.story{position:relative;width:min(100vw,calc(100dvh*9/16),480px);height:min(100dvh,853px);overflow:clip;background:var(--bg);user-select:none;-webkit-user-select:none}
+@media(min-width:520px){.story{border-radius:20px}}
+.bars{position:absolute;z-index:20;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.slide{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 22px 112px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;isolation:isolate}
+.slide.on{opacity:1;visibility:visible}
+/* luzes neon */
+.glow{position:absolute;inset:-10%;z-index:-1;filter:blur(26px);pointer-events:none}
+.arcs{background:radial-gradient(ellipse 120% 42% at 50% 0%,var(--c1) 0,var(--c2) 22%,var(--c3) 38%,transparent 56%),radial-gradient(ellipse 120% 42% at 50% 100%,var(--c1) 0,var(--c2) 22%,var(--c3) 38%,transparent 56%)}
+.corners{background:radial-gradient(ellipse 85% 48% at 0% 0%,var(--c1) 0,var(--c2) 20%,var(--c3) 36%,transparent 55%),radial-gradient(ellipse 85% 48% at 100% 100%,var(--c1) 0,var(--c2) 20%,var(--c3) 36%,transparent 55%)}
+.band{background:radial-gradient(ellipse 60% 26% at 0% 100%,#9b4dff 0,transparent 100%),radial-gradient(ellipse 60% 28% at 40% 104%,#ff2fa0 0,transparent 100%),radial-gradient(ellipse 60% 26% at 75% 100%,#ff6a4d 0,transparent 100%),radial-gradient(ellipse 55% 26% at 104% 92%,#8be01a 0,transparent 100%),radial-gradient(ellipse 120% 20% at 50% 0%,#c02bd6 0,#ff3d7f 40%,transparent 80%)}
+.on .glow{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.06)}}
+.grain{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:.32;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* tipografia */
+.d{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.01em;line-height:1;text-wrap:balance}
+.k{font-size:clamp(22px,7vw,30px)}
+.huge{font-size:clamp(96px,34vw,168px);line-height:.85;letter-spacing:-.03em}
+.xl{font-size:clamp(64px,21vw,104px);line-height:.88;letter-spacing:-.03em}
+.t{font-size:clamp(34px,11vw,52px)}
+.s{font-size:clamp(17px,5vw,22px);line-height:1.3;margin-top:18px;text-wrap:balance}
+.s b{font-weight:700}
+.lt{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(18px,5.4vw,24px)}
+.up>*{transform:translateY(22px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.on.up>*{transform:none;opacity:1}
+.on.up>*:nth-child(2){transition-delay:.15s}.on.up>*:nth-child(3){transition-delay:.3s}.on.up>*:nth-child(4){transition-delay:.45s}.on.up>*:nth-child(5){transition-delay:.6s}.on.up>*:nth-child(6){transition-delay:.75s}
+/* fotos inclinadas ao lado do número */
+.flank{position:relative;width:100%;display:grid;place-items:center;min-height:clamp(220px,64vw,300px);margin:14px 0}
+.flank img{position:absolute;width:34%;aspect-ratio:3/4.3;object-fit:cover;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.flank img:first-of-type{left:-2%;top:2%;transform:rotate(-4deg)}
+.flank img:last-of-type{right:-2%;bottom:0;transform:rotate(-3deg)}
+.flank .huge{position:relative;z-index:2}
+.card{width:58%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.55);margin:18px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;border-radius:99px;border:0;font:700 19px Inter,sans-serif;cursor:pointer;background:#fff;color:#111;margin-top:30px}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row .btn{margin-top:22px;padding:0 24px;font-size:16px;min-height:50px}
+/* ranking */
+.rank{list-style:none;padding:0;margin-top:22px;width:100%;display:grid;gap:14px;text-align:left}
+.rank li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:baseline;gap:8px;font-size:clamp(17px,5vw,21px);font-weight:500}
+.rank em{font-style:normal;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:26px;color:var(--lime)}
+.rank small{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:16px;color:var(--lime);white-space:nowrap}
+/* barras */
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:250px;width:100%;margin-top:28px}
+.chart div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.chart span{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:900;font-size:13px;color:var(--lilac);white-space:nowrap}
+.chart i{width:100%;border-radius:99px;background:linear-gradient(var(--lav),var(--pinkbar));height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.chart .hi i{background:var(--lime)}.chart .hi span{color:var(--lime)}
+.chart label{font-size:13px;color:var(--lilac);opacity:.85}
+/* quiz */
+.opts{display:grid;gap:10px;margin-top:24px;width:100%}
+.opt{min-height:54px;border-radius:99px;border:2px solid var(--lilac);background:transparent;color:var(--lilac);font:700 18px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s,opacity .25s}
+.opt.right{background:var(--lime);border-color:var(--lime);color:#111;transform:scale(1.04)}
+.opt.wrong{opacity:.3}
+.reveal{min-height:3.2em}
+/* checklist */
+.check{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px;text-align:left}
+.check li{display:flex;gap:14px;align-items:center;font-size:clamp(18px,5.4vw,22px);font-weight:500}
+.check i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.on .check i{transform:scale(1)}
+.check li:nth-child(2) i{transition-delay:.35s}.check li:nth-child(3) i{transition-delay:.7s}.check li:nth-child(4) i{transition-delay:1.05s}
+.check svg{width:16px;height:16px}
+/* contagem */
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;width:100%}
+.cd div{border-radius:18px;background:rgba(255,255,255,.08);padding:12px 4px}
+.cd b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:30px;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;opacity:.85}
+/* música */
+.cover{position:relative;width:62%;aspect-ratio:1;margin:20px auto 0}
+.cover img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.disc{position:absolute;top:5%;bottom:5%;aspect-ratio:1;left:30%;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#1d1d1d 2px 4px);transition:left 1s .3s}
+.disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--salmon)}
+.on .disc{left:44%;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* player fixo e extras */
+.player{position:absolute;z-index:25;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);height:80px;border-radius:12px;overflow:hidden;background:#181818}
+.player iframe{display:block;border:0}
+.cue{position:absolute;z-index:26;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 104px);text-align:center;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:18px;color:var(--lime);transition:opacity .4s}
+.cue svg{display:block;margin:8px auto 0;width:26px;height:26px;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(6px)}}
+.player.ask{box-shadow:0 0 0 3px var(--lime),0 0 28px 6px rgba(217,242,126,.55);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--lime),0 0 10px 2px rgba(217,242,126,.25)}}
+.cue.off{opacity:0;pointer-events:none}
+.hint{position:absolute;z-index:20;bottom:calc(env(safe-area-inset-bottom) + 100px);left:0;right:0;text-align:center;font-size:13px;color:rgba(255,255,255,.6)}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;animation:rise 2.8s ease-in forwards}
+@keyframes rise{to{transform:translateY(-120vh) rotate(30deg);opacity:0}}
+@media(max-height:700px){.flank{min-height:200px}.card{width:46%}.chart{height:170px}}
+@media(prefers-reduced-motion:reduce){.glow,.disc,.hearts i{animation:none!important}.up>*,.chart i{transition:none}}
+</style>
+</head>
+<body>
+<main class="story" id="story">
+  <div class="bars" id="bars"></div>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#1f4dff;--c2:#29d93a;--c3:#ff6b4a"></div>
+    <h1 class="d xl" style="color:var(--salmon);font-size:clamp(32px,10vw,60px)">Retrospectiva Nossa</h1>
+    <p class="s" style="color:var(--salmon)">Bruna, vem ver alguns números do nosso 2026</p>
+    <button class="btn" data-next>Vamos lá</button>
+    <p class="s" style="color:var(--salmon);font-size:15px;margin-top:16px;opacity:.85">Com som fica melhor: dá o play na nossa playlist primeiro</p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#7dff2a;--c2:#18c9e8;--c3:#4b1fe0"></div>
+    <p class="d t" style="color:var(--lav)">Faz</p>
+    <div class="flank">
+      <img src="nos.jpg" alt="Nós dois juntos">
+      <p class="d huge" style="color:var(--lav)">7</p>
+      <img src="espelho.jpg" alt="Nós dois no espelho">
+    </div>
+    <p class="s" style="color:var(--lav)"><b>Anos juntos.</b> Desde 02/11/2019, são <b data-count="0" id="diasJuntos">0</b> dias escolhendo você</p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow corners" style="--c1:#13e6ff;--c2:#6b5cff;--c3:#ff5a4a"></div>
+    <p class="d k" style="color:var(--lime)">ainda estou chocado com esse número</p>
+    <p class="d huge" style="color:var(--lime);margin:34px 0" data-count="0" id="noites">0</p>
+    <p class="d k" style="color:var(--lime)">noites seguidas de ligação</p>
+    <p class="s" style="color:var(--lime)">Nenhuma noite de 2026 ficou sem a nossa ligação antes de dormir</p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow band"></div>
+    <p class="lt" style="color:var(--lilac)">No telefone</p>
+    <p class="d xl" style="color:var(--lilac);margin-top:10px" data-count="0" id="minutos">0</p>
+    <p class="s" style="color:var(--lilac)">minutos de ligação. Umas <b id="horas"></b> horas, quase <b id="diasInteiros"></b> dias inteiros</p>
+    <div class="chart" id="chart"></div>
+    <p class="s" style="color:var(--lilac);font-size:15px;margin-top:12px">Horas de ligação por mês. Nenhum ficou de fora</p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#ff3d7f;--c2:#9b4dff;--c3:#1f2bff"></div>
+    <p class="d k" style="color:var(--salmon)">A ligação mais longa só acabou às</p>
+    <p class="d huge" style="color:var(--salmon);margin:28px 0">2h</p>
+    <p class="d k" style="color:var(--salmon)">da manhã</p>
+    <p class="s" style="color:var(--salmon)">E ainda deu vontade de ficar mais cinco minutinhos</p>
+  </section>
+
+  <section class="slide up" data-stay>
+    <div class="glow corners" style="--c1:#ff2fa0;--c2:#9b4dff;--c3:#1fd1ff"></div>
+    <p class="lt" style="color:var(--lilac)">Valendo</p>
+    <p class="d t" style="color:var(--lilac);margin-top:10px;font-size:clamp(28px,9vw,42px)">Quantos "eu te amo" eu falei em 2026?</p>
+    <div class="opts" id="quiz">
+      <button class="opt" data-ok="0">Uns 300</button>
+      <button class="opt" data-ok="0">Uns 800</button>
+      <button class="opt" data-ok="1" id="quizCerto">Mais de 1.600</button>
+      <button class="opt" data-ok="0">Nenhum, só "meu bem"</button>
+    </div>
+    <p class="s reveal" id="reveal" style="color:var(--lilac)"></p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#d9ff3a;--c2:#2bd96b;--c3:#1f4dff"></div>
+    <p class="d t" style="color:var(--lime);font-size:clamp(28px,9vw,42px)">Nossas frases mais tocadas</p>
+    <ol class="rank">
+      <li><em>1</em>Eu te amo<small id="r1"></small></li>
+      <li><em>2</em>Bom dia, meu bem<small id="r2"></small></li>
+      <li><em>3</em>Bom dia, meu amor<small id="r3"></small></li>
+      <li><em>4</em>Ora por mim?<small>toda prova</small></li>
+    </ol>
+    <img class="card" src="careta.jpg" alt="Nós dois fazendo careta" style="transform:rotate(-4deg);width:48%">
+  </section>
+
+  <section class="slide up">
+    <div class="glow corners" style="--c1:#13e6ff;--c2:#4b1fe0;--c3:#ff2fa0"></div>
+    <p class="lt" style="color:var(--pinkbar)">Futura doutora · Medicina UNIRIO</p>
+    <p class="d huge" style="color:var(--pinkbar);margin:26px 0;font-size:clamp(84px,28vw,140px)">100%</p>
+    <p class="d k" style="color:var(--pinkbar)">das provas com pedido de oração antes</p>
+    <p class="s" style="color:var(--pinkbar)">E eu orei por todas, todo período. O nervosismo nunca ganhou de você</p>
+  </section>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#1fd1ff;--c2:#2a5bff;--c3:#7dff2a"></div>
+    <p class="lt" style="color:var(--lav)">Conquista desbloqueada</p>
+    <img class="card" src="metro.jpg" alt="Bruna sorrindo no metrô" style="transform:rotate(3deg);width:50%;aspect-ratio:3/4.2">
+    <p class="d t" style="color:var(--lav);font-size:clamp(30px,9.5vw,46px)">Sobrevivente do metrô lotado</p>
+    <p class="s" style="color:var(--lav)">Incontáveis viagens espremida, de mochila e garrafinha. E ainda chegando sorrindo assim</p>
+  </section>
+
+  <section class="slide up" data-stay>
+    <div class="glow arcs" style="--c1:#ff6b4a;--c2:#29d93a;--c3:#1f4dff"></div>
+    <p class="lt" style="color:var(--salmon)">A nossa música</p>
+    <div class="cover"><div class="disc"></div><img src="https://i.scdn.co/image/ab67616d0000b2731813ea8f590a0aab2820f922" alt="Capa de Stand By Me"></div>
+    <p class="d t" style="color:var(--salmon);margin-top:22px">Stand By Me</p>
+    <p class="s" style="color:var(--salmon);margin-top:8px">Ben E. King</p>
+    <div class="row"><button class="btn" id="playSBM">Tocar agora</button><button class="btn alt" id="playList">Voltar pra playlist</button></div>
+  </section>
+
+  <section class="slide up">
+    <div class="glow corners" style="--c1:#d9ff3a;--c2:#ff5a4a;--c3:#9b4dff"></div>
+    <p class="d t" style="color:var(--lime);font-size:clamp(26px,8.4vw,40px)">2026 também foi o ano do nosso sim ganhar forma</p>
+    <ul class="check">
+      <li><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Conhecemos o lugar</li>
+      <li><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Doces contratados</li>
+      <li><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Fotógrafo fechado</li>
+      <li><i><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>E muito orçamento e planilha</li>
+    </ul>
+  </section>
+
+  <section class="slide up">
+    <div class="glow arcs" style="--c1:#ff2fa0;--c2:#ff6b4a;--c3:#9b4dff"></div>
+    <p class="d k" style="color:var(--lilac)">Faltam</p>
+    <p class="d huge" style="color:var(--lilac);margin:22px 0" id="cdDias">0</p>
+    <p class="d k" style="color:var(--lilac)">dias pro nosso casamento</p>
+    <div class="cd"><div><b id="cdH">00</b><span>horas</span></div><div><b id="cdM">00</b><span>minutos</span></div><div><b id="cdS">00</b><span>segundos</span></div></div>
+    <p class="s" style="color:var(--lilac)"><b>17 de julho de 2027.</b> Contando cada segundo</p>
+  </section>
+
+  <section class="slide up" data-stay>
+    <div class="glow arcs" style="--c1:#7dff2a;--c2:#18c9e8;--c3:#4b1fe0"></div>
+    <img class="card" src="nos.jpg" alt="Nós dois juntos" style="width:50%;margin-top:0;transform:rotate(-3deg)">
+    <p class="d t" style="color:var(--lav);font-size:clamp(28px,8.6vw,40px)">Obrigado pelo nosso 2026, meu bem</p>
+    <p class="s" style="color:var(--lav)">Por cada ligação, cada "bom dia, meu amor" e cada oração. Em 2027 o boa-noite deixa o telefone e vem pro meu lado.<br><b>Com amor, Gabriel</b></p>
+    <div class="row"><button class="btn" id="love">Eu também te amo</button><button class="btn alt" id="again">Ver de novo</button></div>
+  </section>
+
+  <div class="grain"></div>
+  <p class="cue" id="cue">Primeiro, aperta o play aqui<svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  <div class="player ask" id="player"><div id="spotify"></div></div>
+  <div class="hearts" id="hearts"></div>
+  <p class="hint" id="hint">Toque à direita pra avançar, à esquerda pra voltar</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const story=$('#story');
+const slides=[...document.querySelectorAll('.slide')];
+const bars=$('#bars');
+bars.innerHTML=slides.map(()=>'<i><b></b></i>').join('');
+const fills=[...bars.querySelectorAll('b')];
+const fmt=n=>n.toLocaleString('pt-BR');
+
+// números do ano
+const today=new Date();today.setHours(0,0,0,0);
+const ini=new Date(2026,0,1),fim=new Date(2026,11,31);
+const ate=today<fim?today:fim;
+const noites=Math.round((ate-ini)/864e5)+1;
+const minutos=noites*20;
+const juntos=Math.floor((today-new Date(2019,10,2))/864e5);
+const iloveyou=noites*5;
+$('#noites').dataset.count=noites;
+$('#minutos').dataset.count=minutos;
+$('#diasJuntos').dataset.count=juntos;
+$('#r1').textContent=fmt(iloveyou)+'x';
+$('#r2').textContent=fmt(noites)+'x';
+$('#r3').textContent=fmt(noites)+'x';
+$('#quizCerto').textContent='Mais de '+fmt(Math.floor(iloveyou/100)*100);
+
+// gráfico: horas de ligação mês a mês
+$('#horas').textContent=fmt(Math.round(minutos/60));
+$('#diasInteiros').textContent=fmt(Math.round(minutos/1440));
+const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const horasMes=meses.map((_,m)=>{
+  const a=new Date(2026,m,1),b=new Date(2026,m+1,0);
+  if(a>ate)return 0;
+  const dias=Math.round(((b<ate?b:ate)-a)/864e5)+1;
+  return Math.round(dias*20/60);
+});
+const maxH=Math.max(...horasMes);
+$('#chart').innerHTML=horasMes.map((h,m)=>`<div class="${m===ate.getMonth()&&ate<fim?'hi':''}"><span>${h}</span><i data-h="${Math.max(6,h/maxH*100)}"></i><label>${meses[m]}</label></div>`).join('');
+
+function countUp(el){
+  const to=+el.dataset.count,t0=performance.now(),d=1500;
+  const step=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-(1-p)**3)));if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+// navegação estilo stories
+const DUR=7500;let cur=0,start=0,paused=false,pauseAt=0;
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on');
+  slides[cur].querySelectorAll('.chart i').forEach(b=>b.style.height='0');
+  cur=i;const s=slides[cur];s.classList.add('on');
+  fills.forEach((f,j)=>f.style.width=j<cur?'100%':'0');
+  start=performance.now();
+  s.querySelectorAll('[data-count]').forEach(countUp);
+  setTimeout(()=>s.querySelectorAll('.chart i').forEach(b=>b.style.height=b.dataset.h+'%'),400);
+  $('#hint').style.display=cur===1?'block':'none';
+  $('#cue').classList.toggle('off',cur!==0||playing);
+  $('#player').classList.toggle('ask',cur===0&&!playing);
+  story.scrollTop=0;
+}
+function tick(t){
+  if(!paused){
+    const s=slides[cur];
+    if(cur>0&&!('stay' in s.dataset)){
+      const p=Math.min(1,(t-start)/DUR);fills[cur].style.width=p*100+'%';
+      if(p>=1&&cur<slides.length-1)go(cur+1);
+    }else fills[cur].style.width=cur===0?'0':'100%';
+  }
+  requestAnimationFrame(tick);
+}
+story.addEventListener('click',e=>{
+  if(e.target.closest('button,iframe,a,.player'))return;
+  const r=story.getBoundingClientRect();
+  if(e.clientX-r.left<r.width*.3)go(cur-1);else go(cur+1);
+});
+story.addEventListener('pointerdown',e=>{if(!e.target.closest('button,.player')){paused=true;pauseAt=performance.now()}});
+const resume=()=>{if(paused){start+=performance.now()-pauseAt;paused=false}};
+story.addEventListener('pointerup',resume);story.addEventListener('pointerleave',resume);
+story.addEventListener('scroll',()=>{story.scrollTop=0});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+// playlist do Spotify no mini player fixo
+const PLAYLIST='spotify:playlist:4LHOogOjbtPCOkQ5PoFLuy',SBM='spotify:track:3SdTKo2uVsxFblQjpScoHy';
+let ctl=null,started=false,playing=false;
+function play(uri){
+  try{
+    if(!ctl)return;
+    if(uri){ctl.loadUri(uri);setTimeout(()=>ctl.play(),700)}
+    else if(!started)ctl.play();
+    started=true;
+  }catch(e){}
+}
+window.onSpotifyIframeApiReady=api=>{
+  api.createController($('#spotify'),{uri:PLAYLIST,width:'100%',height:80,theme:'dark'},c=>{
+    ctl=c;
+    c.addListener('playback_update',e=>{
+      if(e.data&&!e.data.isPaused&&!playing){
+        playing=true;started=true;
+        $('#player').classList.remove('ask');$('#cue').classList.add('off');
+        if(cur===0)setTimeout(()=>{if(cur===0)go(1)},900);
+      }
+    });
+  });
+};
+$('[data-next]').addEventListener('click',()=>{go(1);play()});
+$('#playSBM').addEventListener('click',()=>play(SBM));
+$('#playList').addEventListener('click',()=>play(PLAYLIST));
+
+// quiz
+$('#quiz').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||slides[cur].dataset.done)return;
+  document.querySelectorAll('.opt').forEach(o=>o.classList.add(o.dataset.ok==='1'?'right':'wrong'));
+  $('#reveal').textContent=(b.dataset.ok==='1'?'Acertou! ':'Quase! ')+'Foram pelo menos '+fmt(iloveyou)+', umas 5 vezes por dia, todo dia';
+  slides[cur].dataset.done=1;slides[cur].removeAttribute('data-stay');start=performance.now()+1500;
+});
+
+// contagem regressiva
+const wed=new Date(2027,6,17,0,0,0);
+function cd(){
+  let ms=Math.max(0,wed-new Date());
+  const d=Math.floor(ms/864e5);ms-=d*864e5;
+  const h=Math.floor(ms/36e5);ms-=h*36e5;
+  const m=Math.floor(ms/6e4),s=Math.floor((ms-m*6e4)/1e3);
+  const p=n=>String(n).padStart(2,'0');
+  $('#cdDias').textContent=fmt(d);$('#cdH').textContent=p(h);$('#cdM').textContent=p(m);$('#cdS').textContent=p(s);
+}
+cd();setInterval(cd,1000);
+
+// final
+const heart='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="COL"/></svg>';
+$('#love').addEventListener('click',()=>{
+  const cols=['#d9f27e','#a99bf0','#f19a8c','#f789c4','#e8dcff'];
+  const box=$('#hearts');
+  for(let i=0;i<36;i++){
+    const el=document.createElement('i');
+    el.innerHTML=heart.replace('COL',cols[i%cols.length]);
+    const sz=18+Math.random()*28;
+    el.style.cssText=`left:${Math.random()*94}%;width:${sz}px;height:${sz}px;animation-delay:${Math.random()*1.2}s`;
+    box.appendChild(el);setTimeout(()=>el.remove(),4400);
+  }
+});
+$('#again').addEventListener('click',()=>{slides.forEach(s=>s.classList.remove('on'));cur=0;go(0)});
+
+go(0);requestAnimationFrame(tick);
+}
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>
